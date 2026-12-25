@@ -3,109 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABHYASORA | Voice Mock Interview</title>
+<title>ABHYASORA — From Practice to Confidence</title>
 <style>
-:root{--bg:#0b1020;--panel:#151d35;--panel2:#1d2947;--text:#f4f6ff;--muted:#aab5d1;--accent:#9b87ff;--accent2:#56d6c4;--line:#2b385b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#26315e 0,#0b1020 42%);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
-header{padding:22px max(18px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff16}
-.logo{font-weight:900;letter-spacing:2px;font-size:22px}.logo span{color:var(--accent2)}.tag{font-size:12px;color:var(--muted)}
-main{max-width:1050px;margin:28px auto;padding:0 16px 40px}.intro{text-align:center;margin:24px 0 28px}.intro h1{font-size:clamp(28px,5vw,42px);margin:0 0 8px}.intro p{color:var(--muted);margin:0}
-.layout{display:grid;grid-template-columns:300px 1fr;gap:18px}.card{background:#151d35eF;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 14px 40px #0003}
-label{display:block;color:var(--muted);font-size:13px;margin:14px 0 7px}select,input,textarea{width:100%;background:#0d1530;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font:inherit}button{border:0;border-radius:12px;padding:12px 15px;font-weight:750;cursor:pointer;color:#10152a;background:linear-gradient(110deg,var(--accent),#c1a8ff);margin:5px 4px 5px 0}button.secondary{background:#293657;color:var(--text);border:1px solid #405078}button.mic{background:linear-gradient(110deg,var(--accent2),#9af0dd)}button:disabled{opacity:.45;cursor:not-allowed}
-.voicehead{display:flex;align-items:center;gap:12px}.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#342d62;font-size:24px}.voicehead h2{font-size:18px;margin:0}.voicehead p{font-size:12px;color:var(--muted);margin:3px 0}
-.question{margin:22px 0;padding:20px;border-radius:16px;background:linear-gradient(135deg,#242e54,#1b2543);border:1px solid #3b4771}.question small{color:var(--accent2);font-weight:700;letter-spacing:1px}.question h3{font-size:22px;line-height:1.4;margin:10px 0 0}
-.status{color:var(--muted);font-size:13px;min-height:22px;margin:10px 0}.actions{display:flex;flex-wrap:wrap;gap:4px}.answer{min-height:115px;resize:vertical}.hint{font-size:12px;color:var(--muted);line-height:1.55;margin-top:14px}.pill{display:inline-block;background:#243458;color:#bfcaff;border-radius:30px;padding:5px 10px;font-size:11px;margin-top:9px}
-.report{display:none;margin-top:18px}.metric{display:inline-block;background:#0d1530;padding:12px 16px;border-radius:12px;margin:6px 6px 6px 0}.metric b{display:block;font-size:22px;color:var(--accent2)}.foot{color:var(--muted);font-size:12px;text-align:center;margin:22px 0}
-@media(max-width:760px){.layout{grid-template-columns:1fr}header{padding:18px}.card{padding:16px}.question h3{font-size:19px}}
+:root{--bg:#0b1020;--panel:#141c33;--panel2:#1b2744;--text:#f4f6ff;--muted:#aab5d1;--accent:#a78bfa;--accent2:#67e8f9;--line:#2d3a5d;--good:#86efac;--warn:#fcd34d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#202b52 0,#0b1020 48%);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:980px;margin:auto;padding:24px 16px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.brand{font-weight:900;letter-spacing:2px;font-size:25px}.tag{color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--accent2);font-size:12px}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.12;margin:10px 0}.sub{color:var(--muted);max-width:680px;margin-bottom:24px}
+.card{background:rgba(20,28,51,.94);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 12px 35px #0003}
+h2{font-size:19px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+label{display:block;font-size:13px;color:#dbe3ff;margin-bottom:6px}input,select,textarea{width:100%;background:#0d152b;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit}
+input[type=file]{padding:10px}textarea{min-height:115px;resize:vertical}
+button{border:0;border-radius:12px;padding:12px 17px;font-weight:750;cursor:pointer;background:linear-gradient(100deg,var(--accent),var(--accent2));color:#10152a}
+button.secondary{background:#263454;color:var(--text);border:1px solid #3a4b70}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.status{padding:11px 13px;border-radius:10px;background:#0d152b;color:var(--muted);font-size:13px;margin-top:12px}
+.status.good{color:var(--good)}.status.warn{color:var(--warn)}
+.hidden{display:none}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.chip{font-size:12px;color:var(--accent2);border:1px solid #36516c;padding:5px 9px;border-radius:999px}
+.question{padding:13px;background:#0d152b;border:1px solid var(--line);border-radius:12px;margin:9px 0}
+.answer{margin-top:8px}.report{white-space:pre-wrap;background:#0d152b;border-radius:12px;padding:14px;color:#dbe3ff}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body>
-<header><div class="logo">ABHYAS<span>ORA</span></div><div class="tag">FROM PRACTICE TO CONFIDENCE</div></header>
-<main>
-<section class="intro"><h1>Your interview practice starts here.</h1><p>Listen to the interviewer, answer in English, and practise with confidence.</p></section>
-<div class="layout">
-<aside class="card">
-<h2 style="margin:0">Interview setup</h2>
-<label for="role">Target role</label><select id="role"><option>Software Developer</option><option>Data Analyst</option><option>Web Developer</option><option>HR / General</option><option>Fresher</option></select>
-<label for="level">Experience level</label><select id="level"><option>Fresher</option><option>Student</option><option>Experienced</option></select>
-<label for="kind">Interview type</label><select id="kind"><option value="mixed">Mixed interview</option><option value="hr">HR interview</option><option value="technical">Technical interview</option></select>
-<label for="voice">Interviewer voice</label><select id="voice"><option value="en-US">English (US)</option><option value="en-IN">English (India)</option><option value="en-GB">English (UK)</option></select>
-<button id="start" style="width:100%;margin-top:18px">Start voice interview</button>
-<p class="hint">For the best microphone experience, open this website in Chrome and allow microphone permission when asked.</p>
-</aside>
-<section class="card">
-<div class="voicehead"><div class="avatar">🎙️</div><div><h2>AI Interviewer</h2><p>Voice-enabled practice interviewer</p></div></div>
-<div class="pill" id="counter">READY TO BEGIN</div>
-<div class="question"><small>INTERVIEW QUESTION</small><h3 id="question">Welcome to ABHYASORA. Press “Start voice interview” and I will ask your first question.</h3></div>
-<div class="actions">
-<button id="speak" class="secondary" disabled>🔊 Repeat question</button>
-<button id="listen" class="mic" disabled>🎤 Answer with voice</button>
-<button id="stop" class="secondary" disabled>Stop listening</button>
-<button id="next" disabled>Next question →</button>
+<div class="wrap">
+  <div class="top"><div><div class="brand">ABHYASORA</div><div class="tag">FROM PRACTICE TO CONFIDENCE</div></div><div class="pill">RESUME-BASED MOCK INTERVIEW</div></div>
+  <h1>Prepare smarter.<br><span style="color:var(--accent2)">Speak with confidence.</span></h1>
+  <p class="sub">Upload your resume, choose your target role, and practise interview questions based on the information found in your resume.</p>
+
+  <section class="card">
+    <h2>01 · Upload your resume</h2>
+    <p class="muted">Choose a PDF resume. The demo reads the PDF in your browser; it is not sent to a server.</p>
+    <label for="resume">Resume PDF</label><input id="resume" type="file" accept="application/pdf,.pdf">
+    <div class="actions"><button id="readBtn">Read my resume</button><button class="secondary" id="clearBtn">Clear</button></div>
+    <div id="resumeStatus" class="status">No resume selected yet.</div>
+    <div id="resumeDetails" class="hidden">
+      <div class="chips" id="skills"></div>
+      <label for="resumeText" style="margin-top:15px">Extracted resume text (you can correct it)</label>
+      <textarea id="resumeText" placeholder="Your extracted resume text appears here..."></textarea>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>02 · Set up your interview</h2>
+    <div class="grid">
+      <div><label for="role">Target role</label><input id="role" value="Software Developer" placeholder="e.g. Software Developer"></div>
+      <div><label for="level">Experience level</label><select id="level"><option>Fresher</option><option>Intern</option><option>Experienced</option></select></div>
+      <div><label for="type">Interview type</label><select id="type"><option>Mixed interview</option><option>HR interview</option><option>Technical interview</option></select></div>
+      <div><label for="voice">Interviewer voice language</label><select id="voice"><option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select></div>
+    </div>
+    <div class="actions"><button id="generateBtn">Generate practice questions</button></div>
+    <div id="questionStatus" class="status">Read a resume first for resume-based questions. You can also continue without a resume.</div>
+  </section>
+
+  <section class="card hidden" id="interviewCard">
+    <h2>03 · Your interview</h2>
+    <p class="muted">Listen to the question, then answer by speaking or typing in English.</p>
+    <div id="questionList"></div>
+    <div class="actions"><button class="secondary" id="speakBtn">🔊 Speak question</button><button class="secondary" id="micBtn">🎙 Start microphone</button><button class="secondary" id="stopBtn">Stop microphone</button><button id="nextBtn">Next question</button></div>
+    <div class="status" id="micStatus">Microphone is ready. Allow microphone permission when your browser asks.</div>
+    <label for="answer" style="margin-top:15px">Your answer</label><textarea id="answer" placeholder="Speak using the microphone or type your answer here..."></textarea>
+    <div class="actions"><button class="secondary" id="saveAnswerBtn">Save answer</button><button id="finishBtn">Finish interview</button></div>
+  </section>
+
+  <section class="card hidden" id="reportCard">
+    <h2>04 · Practice report</h2>
+    <div class="report" id="report"></div>
+    <p class="muted" style="margin-top:12px">This is a practice summary, not an AI evaluation. Live AI scoring and automatic resume-based question generation require a secure backend connection.</p>
+  </section>
+
+  <footer>ABHYASORA · Practise today. Perform with confidence tomorrow.</footer>
 </div>
-<p class="status" id="status">Your interview has not started yet.</p>
-<label for="answer">Your answer (voice transcript appears here; you can also type)</label>
-<textarea id="answer" class="answer" placeholder="Your spoken answer will appear here..."></textarea>
-<div class="actions"><button id="finish" class="secondary" disabled>Finish interview & view practice report</button></div>
-<div class="report" id="report"><h2>Practice report</h2><div id="metrics"></div><p id="feedback" class="hint"></p></div>
-<p class="hint">Voice support uses your browser’s speech features. This demo can speak questions and transcribe your spoken answers. It does not yet connect to a live AI model or analyse your uploaded resume. A secure AI backend is needed for personalised follow-up questions and advanced evaluation.</p>
-</section>
-</div>
-<p class="foot">ABHYASORA · Practice today. Grow tomorrow.</p>
-</main>
 <script>
-const bank={
- hr:[
- "Tell me about yourself.",
- "Why are you interested in this role?",
- "What are your strengths, and how do they help you?",
- "Describe a challenge you faced and how you handled it.",
- "Where do you see yourself in the next five years?"
- ],
- technical:[
- "Explain one technical project you have worked on.",
- "Which programming language are you most comfortable with, and why?",
- "What is the difference between a list and a tuple in Python?",
- "How do you approach finding and fixing a bug?",
- "What is the purpose of a database in an application?"
- ],
- mixed:[
- "Tell me about yourself.",
- "Which technical skill are you currently improving?",
- "Describe a project you have worked on and your contribution.",
- "How do you handle a difficult task when you do not know the solution?",
- "Why should we select you for this opportunity?"
- ]
-};
-let questions=[],index=0,answers=[],recognition=null,listening=false;
-const $=id=>document.getElementById(id);
-function setStatus(t){$("status").textContent=t}
-function speak(text){
- if(!("speechSynthesis" in window)){setStatus("Speech playback is not supported in this browser.");return}
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=$("voice").value;u.rate=.92;
- const voices=speechSynthesis.getVoices();const match=voices.find(v=>v.lang.toLowerCase()===$("voice").value.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith("en"));
- if(match)u.voice=match;u.onstart=()=>setStatus("Interviewer is speaking...");u.onend=()=>setStatus("Your turn. Tap “Answer with voice” or type your answer.");speechSynthesis.speak(u);
-}
-function showQuestion(){ $("question").textContent=questions[index];$("counter").textContent=`QUESTION ${index+1} OF ${questions.length}`;$("answer").value="";$("speak").disabled=false;$("listen").disabled=false;$("stop").disabled=true;$("next").disabled=true;$("finish").disabled=false; speak(questions[index]);}
-$("start").onclick=()=>{questions=[...bank[$("kind").value]];index=0;answers=[];$("report").style.display="none";$("start").disabled=true;$("next").disabled=true;showQuestion()};
-$("speak").onclick=()=>speak(questions[index]);
-function setupRecognition(){
+(function(){
+ const $=id=>document.getElementById(id);
+ let questions=[],index=0,answers=[],recognition=null,extracted=false;
+ if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
+ const commonSkills=['python','java','javascript','html','css','c','c++','sql','react','node.js','machine learning','artificial intelligence','data structures','communication','leadership','problem solving','iot','web development','cloud','git'];
+ function setStatus(id,msg,cls=''){ $(id).textContent=msg; $(id).className='status '+cls; }
+ function findSkills(t){let low=t.toLowerCase();return commonSkills.filter(s=>low.includes(s));}
+ $('readBtn').onclick=async()=>{
+   const file=$('resume').files[0]; if(!file){setStatus('resumeStatus','Please select a PDF resume first.','warn');return;}
+   if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){setStatus('resumeStatus','Please upload a PDF file.','warn');return;}
+   if(!window.pdfjsLib){setStatus('resumeStatus','PDF reader could not load. Check your internet connection and try again.','warn');return;}
+   try{
+    setStatus('resumeStatus','Reading your PDF...');const data=await file.arrayBuffer();const pdf=await pdfjsLib.getDocument({data}).promise;let full='';
+    for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p);const content=await page.getTextContent();full+=content.items.map(x=>x.str).join(' ')+'\n';}
+    if(!full.trim())throw new Error('No selectable text found. This may be a scanned/image-only PDF.');
+    $('resumeText').value=full.trim();$('resumeDetails').classList.remove('hidden');extracted=true;
+    const skills=findSkills(full);$('skills').innerHTML=skills.length?skills.map(s=>'<span class="chip">'+s+'</span>').join(''):'<span class="chip">No common skills detected — review the extracted text</span>';
+    setStatus('resumeStatus','Resume read successfully · '+pdf.numPages+' page(s). Check the extracted text below.','good');
+    setStatus('questionStatus','Resume is ready. Choose your role and generate questions.');
+   }catch(e){setStatus('resumeStatus',e.message||'Could not read this PDF. Try another PDF.','warn');}
+ };
+ $('clearBtn').onclick=()=>{$('resume').value='';$('resumeText').value='';$('resumeDetails').classList.add('hidden');extracted=false;setStatus('resumeStatus','No resume selected yet.');};
+ function buildQuestions(){
+  const role=$('role').value.trim()||'your target role',type=$('type').value,txt=$('resumeText').value.trim(),skills=findSkills(txt);
+  let q=[];
+  if(type!=='Technical interview')q.push('Please introduce yourself and explain why you are interested in the '+role+' role.','What are your strengths, and how would they help you in this role?');
+  if(type!=='HR interview'){
+   if(skills.length)q.push('Your resume mentions '+skills.slice(0,3).join(', ')+'. Explain how you have used these skills in a project or task.');
+   q.push('Describe a technical problem you faced and explain how you solved it.','How would you approach learning a new technology required for this role?');
+  }
+  if(type!=='Technical interview')q.push('Why should we select you for this opportunity?');
+  if(txt){
+   const lines=txt.split(/\n|[.!?]/).map(x=>x.trim()).filter(x=>x.length>25);
+   if(lines.length)q.unshift('Your resume includes this detail: "'+lines[0].slice(0,150)+'". Can you explain it with an example?');
+  }else q.unshift('Walk me through your education, skills, and any projects you have completed.');
+  return [...new Set(q)].slice(0,6);
+ }
+ $('generateBtn').onclick=()=>{
+  if(!$('resumeText').value.trim()&&!$('role').value.trim()){setStatus('questionStatus','Enter a target role or upload a resume.','warn');return;}
+  questions=buildQuestions();index=0;answers=Array(questions.length).fill('');$('interviewCard').classList.remove('hidden');$('reportCard').classList.add('hidden');showQuestion();setStatus('questionStatus','Your practice questions are ready.','good');
+  $('interviewCard').scrollIntoView({behavior:'smooth'});
+ };
+ function showQuestion(){$('questionList').innerHTML=questions.map((q,i)=>'<div class="question" style="'+(i===index?'border-color:#a78bfa':'opacity:.7')+'"><b>Question '+(i+1)+'</b><br>'+q+'</div>').join('');$('answer').value=answers[index]||'';$('nextBtn').textContent=index===questions.length-1?'Last question':'Next question';}
+ $('speakBtn').onclick=()=>{if(!questions.length)return;if(!('speechSynthesis'in window)){setStatus('micStatus','Speech playback is not supported in this browser.','warn');return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(questions[index]);u.lang=$('voice').value;speechSynthesis.speak(u);};
+ function save(){answers[index]=$('answer').value.trim();}
+ $('saveAnswerBtn').onclick=()=>{save();setStatus('micStatus','Answer saved for question '+(index+1)+'.','good');};
+ $('nextBtn').onclick=()=>{save();if(index<questions.length-1){index++;showQuestion();}else setStatus('micStatus','You reached the last question. Finish the interview to view your report.','warn');};
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){setStatus("Speech recognition is not supported here. You can type your answer, or open this page in Chrome.");return null}
- const r=new SR();r.lang=$("voice").value;r.interimResults=true;r.continuous=true;
- r.onstart=()=>{listening=true;$("listen").disabled=true;$("stop").disabled=false;$("next").disabled=true;setStatus("Listening... speak clearly in English.")};
- r.onresult=e=>{let finalText="", interim="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=t+" ";else interim+=t}if(finalText)$("answer").value=($("answer").value+" "+finalText).trim();if(interim)setStatus("Hearing: "+interim)};
- r.onerror=e=>setStatus("Microphone issue: "+e.error+". Check browser microphone permission or type your answer.");
- r.onend=()=>{listening=false;$("listen").disabled=false;$("stop").disabled=true;$("next").disabled=$("answer").value.trim().length===0; if($("answer").value.trim())setStatus("Answer captured. You can edit it or continue to the next question.")};
- return r;
-}
-$("listen").onclick=()=>{recognition=setupRecognition();if(recognition){try{recognition.start()}catch(e){setStatus("Please wait a moment and try the microphone again.")}}};
-$("stop").onclick=()=>{if(recognition&&listening)recognition.stop()};
-$("answer").addEventListener("input",()=>{$("next").disabled=$("answer").value.trim().length===0});
-$("next").onclick=()=>{answers[index]=$("answer").value.trim();if(index<questions.length-1){index++;showQuestion()}else{finish()}};
-function finish(){if($("answer").value.trim())answers[index]=$("answer").value.trim();if(recognition&&listening)recognition.stop();$("report").style.display="block";const filled=answers.filter(a=>a&&a.trim()).length;const words=answers.join(" ").trim().split(/\s+/).filter(Boolean).length;const avg=filled?Math.round(words/filled):0;$("metrics").innerHTML=`<div class="metric"><b>${filled}/${questions.length}</b>Questions answered</div><div class="metric"><b>${words}</b>Total words</div><div class="metric"><b>${avg}</b>Average words / answer</div>`;$("feedback").textContent=filled===0?"No answers were recorded. Try again and speak or type an answer for each question.":`You completed a practice session. Try to answer each question with a clear structure: situation, action, and result. This is a basic practice summary, not an AI assessment of correctness or speaking quality.`;$("finish").disabled=true;$("next").disabled=true;$("listen").disabled=true;$("speak").disabled=true;$("counter").textContent="PRACTICE COMPLETE";$("report").scrollIntoView({behavior:"smooth",block:"nearest"});setStatus("Interview practice completed.") }
-$("finish").onclick=finish;
-if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=()=>{};
+ if(SR){recognition=new SR();recognition.lang='en-IN';recognition.continuous=true;recognition.interimResults=true;recognition.onresult=e=>{let final='';for(let i=e.resultIndex;i<e.results.length;i++)final+=e.results[i][0].transcript+' ';$('answer').value=(answers[index]?answers[index]+' ':'')+final;};recognition.onerror=e=>setStatus('micStatus','Microphone issue: '+e.error+'. Check browser permission.','warn');recognition.onend=()=>setStatus('micStatus','Microphone stopped. You can edit your answer.');}
+ $('micBtn').onclick=()=>{if(!recognition){setStatus('micStatus','Speech recognition is not supported here. Try Google Chrome.','warn');return;}recognition.lang=$('voice').value;try{recognition.start();setStatus('micStatus','Listening... Speak your answer in English.','good');}catch(e){setStatus('micStatus','Microphone is already active or unavailable.','warn');}};
+ $('stopBtn').onclick=()=>{if(recognition)recognition.stop();};
+ $('finishBtn').onclick=()=>{save();let done=answers.filter(a=>a.length>0).length;let words=answers.join(' ').trim().split(/\s+/).filter(Boolean).length;let lines=questions.map((q,i)=>(i+1)+'. '+q+'\nYour answer: '+(answers[i]||'Not answered')).join('\n\n');$('report').textContent='PRACTICE COMPLETE\n\nTarget role: '+$('role').value+'\nInterview type: '+$('type').value+'\nQuestions answered: '+done+'/'+questions.length+'\nTotal words spoken/typed: '+words+'\n\n'+lines;$('reportCard').classList.remove('hidden');$('reportCard').scrollIntoView({behavior:'smooth'});if(recognition)recognition.stop();};
+})();
 </script>
 </body>
 </html>
