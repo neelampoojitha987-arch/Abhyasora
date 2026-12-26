@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABHYASORA — From Practice to Confidence</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c33;--panel2:#1b2744;--text:#f4f6ff;--muted:#aab5d1;--accent:#a78bfa;--accent2:#67e8f9;--line:#2d3a5d;--good:#86efac;--warn:#fcd34d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#202b52 0,#0b1020 48%);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:980px;margin:auto;padding:24px 16px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.brand{font-weight:900;letter-spacing:2px;font-size:25px}.tag{color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--accent2);font-size:12px}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.12;margin:10px 0}.sub{color:var(--muted);max-width:680px;margin-bottom:24px}
+.card{background:rgba(20,28,51,.94);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 12px 35px #0003}
+h2{font-size:19px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+label{display:block;font-size:13px;color:#dbe3ff;margin-bottom:6px}input,select,textarea{width:100%;background:#0d152b;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit}
+input[type=file]{padding:10px}textarea{min-height:115px;resize:vertical}
+button{border:0;border-radius:12px;padding:12px 17px;font-weight:750;cursor:pointer;background:linear-gradient(100deg,var(--accent),var(--accent2));color:#10152a}
+button.secondary{background:#263454;color:var(--text);border:1px solid #3a4b70}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.status{padding:11px 13px;border-radius:10px;background:#0d152b;color:var(--muted);font-size:13px;margin-top:12px}
+.status.good{color:var(--good)}.status.warn{color:var(--warn)}
+.hidden{display:none}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.chip{font-size:12px;color:var(--accent2);border:1px solid #36516c;padding:5px 9px;border-radius:999px}
+.question{padding:13px;background:#0d152b;border:1px solid var(--line);border-radius:12px;margin:9px 0}
+.answer{margin-top:8px}.report{white-space:pre-wrap;background:#0d152b;border-radius:12px;padding:14px;color:#dbe3ff}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div><div class="brand">ABHYASORA</div><div class="tag">FROM PRACTICE TO CONFIDENCE</div></div><div class="pill">RESUME-BASED MOCK INTERVIEW</div></div>
+  <h1>Prepare smarter.<br><span style="color:var(--accent2)">Speak with confidence.</span></h1>
+  <p class="sub">Upload your resume, choose your target role, and practise interview questions based on the information found in your resume.</p>
+
+  <section class="card">
+    <h2>01 · Upload your resume</h2>
+    <p class="muted">Choose a PDF resume. The demo reads the PDF in your browser; it is not sent to a server.</p>
+    <label for="resume">Resume PDF</label><input id="resume" type="file" accept="application/pdf,.pdf">
+    <div class="actions"><button id="readBtn">Read my resume</button><button class="secondary" id="clearBtn">Clear</button></div>
+    <div id="resumeStatus" class="status">No resume selected yet.</div>
+    <div id="resumeDetails" class="hidden">
+      <div class="chips" id="skills"></div>
+      <label for="resumeText" style="margin-top:15px">Extracted resume text (you can correct it)</label>
+      <textarea id="resumeText" placeholder="Your extracted resume text appears here..."></textarea>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>02 · Set up your interview</h2>
+    <div class="grid">
+      <div><label for="role">Target role</label><input id="role" value="Software Developer" placeholder="e.g. Software Developer"></div>
+      <div><label for="level">Experience level</label><select id="level"><option>Fresher</option><option>Intern</option><option>Experienced</option></select></div>
+      <div><label for="type">Interview type</label><select id="type"><option>Mixed interview</option><option>HR interview</option><option>Technical interview</option></select></div>
+      <div><label for="voice">Interviewer voice language</label><select id="voice"><option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select></div>
+    </div>
+    <div class="actions"><button id="generateBtn">Generate practice questions</button></div>
+    <div id="questionStatus" class="status">Read a resume first for resume-based questions. You can also continue without a resume.</div>
+  </section>
+
+  <section class="card hidden" id="interviewCard">
+    <h2>03 · Your interview</h2>
+    <p class="muted">Listen to the question, then answer by speaking or typing in English.</p>
+    <div id="questionList"></div>
+    <div class="actions"><button class="secondary" id="speakBtn">🔊 Speak question</button><button class="secondary" id="micBtn">🎙 Start microphone</button><button class="secondary" id="stopBtn">Stop microphone</button><button id="nextBtn">Next question</button></div>
+    <div class="status" id="micStatus">Microphone is ready. Allow microphone permission when your browser asks.</div>
+    <label for="answer" style="margin-top:15px">Your answer</label><textarea id="answer" placeholder="Speak using the microphone or type your answer here..."></textarea>
+    <div class="actions"><button class="secondary" id="saveAnswerBtn">Save answer</button><button id="finishBtn">Finish interview</button></div>
+  </section>
+
+  <section class="card hidden" id="reportCard">
+    <h2>04 · Practice report</h2>
+    <div class="report" id="report"></div>
+    <p class="muted" style="margin-top:12px">This is a practice summary, not an AI evaluation. Live AI scoring and automatic resume-based question generation require a secure backend connection.</p>
+  </section>
+
+  <footer>ABHYASORA · Practise today. Perform with confidence tomorrow.</footer>
+</div>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ let questions=[],index=0,answers=[],recognition=null,extracted=false;
+ if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
+ const commonSkills=['python','java','javascript','html','css','c','c++','sql','react','node.js','machine learning','artificial intelligence','data structures','communication','leadership','problem solving','iot','web development','cloud','git'];
+ function setStatus(id,msg,cls=''){ $(id).textContent=msg; $(id).className='status '+cls; }
+ function findSkills(t){let low=t.toLowerCase();return commonSkills.filter(s=>low.includes(s));}
+ $('readBtn').onclick=async()=>{
+   const file=$('resume').files[0]; if(!file){setStatus('resumeStatus','Please select a PDF resume first.','warn');return;}
+   if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){setStatus('resumeStatus','Please upload a PDF file.','warn');return;}
+   if(!window.pdfjsLib){setStatus('resumeStatus','PDF reader could not load. Check your internet connection and try again.','warn');return;}
+   try{
+    setStatus('resumeStatus','Reading your PDF...');const data=await file.arrayBuffer();const pdf=await pdfjsLib.getDocument({data}).promise;let full='';
+    for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p);const content=await page.getTextContent();full+=content.items.map(x=>x.str).join(' ')+'\n';}
+    if(!full.trim())throw new Error('No selectable text found. This may be a scanned/image-only PDF.');
+    $('resumeText').value=full.trim();$('resumeDetails').classList.remove('hidden');extracted=true;
+    const skills=findSkills(full);$('skills').innerHTML=skills.length?skills.map(s=>'<span class="chip">'+s+'</span>').join(''):'<span class="chip">No common skills detected — review the extracted text</span>';
+    setStatus('resumeStatus','Resume read successfully · '+pdf.numPages+' page(s). Check the extracted text below.','good');
+    setStatus('questionStatus','Resume is ready. Choose your role and generate questions.');
+   }catch(e){setStatus('resumeStatus',e.message||'Could not read this PDF. Try another PDF.','warn');}
+ };
+ $('clearBtn').onclick=()=>{$('resume').value='';$('resumeText').value='';$('resumeDetails').classList.add('hidden');extracted=false;setStatus('resumeStatus','No resume selected yet.');};
+ function buildQuestions(){
+  const role=$('role').value.trim()||'your target role',type=$('type').value,txt=$('resumeText').value.trim(),skills=findSkills(txt);
+  let q=[];
+  if(type!=='Technical interview')q.push('Please introduce yourself and explain why you are interested in the '+role+' role.','What are your strengths, and how would they help you in this role?');
+  if(type!=='HR interview'){
+   if(skills.length)q.push('Your resume mentions '+skills.slice(0,3).join(', ')+'. Explain how you have used these skills in a project or task.');
+   q.push('Describe a technical problem you faced and explain how you solved it.','How would you approach learning a new technology required for this role?');
+  }
+  if(type!=='Technical interview')q.push('Why should we select you for this opportunity?');
+  if(txt){
+   const lines=txt.split(/\n|[.!?]/).map(x=>x.trim()).filter(x=>x.length>25);
+   if(lines.length)q.unshift('Your resume includes this detail: "'+lines[0].slice(0,150)+'". Can you explain it with an example?');
+  }else q.unshift('Walk me through your education, skills, and any projects you have completed.');
+  return [...new Set(q)].slice(0,6);
+ }
+ $('generateBtn').onclick=()=>{
+  if(!$('resumeText').value.trim()&&!$('role').value.trim()){setStatus('questionStatus','Enter a target role or upload a resume.','warn');return;}
+  questions=buildQuestions();index=0;answers=Array(questions.length).fill('');$('interviewCard').classList.remove('hidden');$('reportCard').classList.add('hidden');showQuestion();setStatus('questionStatus','Your practice questions are ready.','good');
+  $('interviewCard').scrollIntoView({behavior:'smooth'});
+ };
+ function showQuestion(){$('questionList').innerHTML=questions.map((q,i)=>'<div class="question" style="'+(i===index?'border-color:#a78bfa':'opacity:.7')+'"><b>Question '+(i+1)+'</b><br>'+q+'</div>').join('');$('answer').value=answers[index]||'';$('nextBtn').textContent=index===questions.length-1?'Last question':'Next question';}
+ $('speakBtn').onclick=()=>{if(!questions.length)return;if(!('speechSynthesis'in window)){setStatus('micStatus','Speech playback is not supported in this browser.','warn');return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(questions[index]);u.lang=$('voice').value;speechSynthesis.speak(u);};
+ function save(){answers[index]=$('answer').value.trim();}
+ $('saveAnswerBtn').onclick=()=>{save();setStatus('micStatus','Answer saved for question '+(index+1)+'.','good');};
+ $('nextBtn').onclick=()=>{save();if(index<questions.length-1){index++;showQuestion();}else setStatus('micStatus','You reached the last question. Finish the interview to view your report.','warn');};
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(SR){recognition=new SR();recognition.lang='en-IN';recognition.continuous=true;recognition.interimResults=true;recognition.onresult=e=>{let final='';for(let i=e.resultIndex;i<e.results.length;i++)final+=e.results[i][0].transcript+' ';$('answer').value=(answers[index]?answers[index]+' ':'')+final;};recognition.onerror=e=>setStatus('micStatus','Microphone issue: '+e.error+'. Check browser permission.','warn');recognition.onend=()=>setStatus('micStatus','Microphone stopped. You can edit your answer.');}
+ $('micBtn').onclick=()=>{if(!recognition){setStatus('micStatus','Speech recognition is not supported here. Try Google Chrome.','warn');return;}recognition.lang=$('voice').value;try{recognition.start();setStatus('micStatus','Listening... Speak your answer in English.','good');}catch(e){setStatus('micStatus','Microphone is already active or unavailable.','warn');}};
+ $('stopBtn').onclick=()=>{if(recognition)recognition.stop();};
+ $('finishBtn').onclick=()=>{save();let done=answers.filter(a=>a.length>0).length;let words=answers.join(' ').trim().split(/\s+/).filter(Boolean).length;let lines=questions.map((q,i)=>(i+1)+'. '+q+'\nYour answer: '+(answers[i]||'Not answered')).join('\n\n');$('report').textContent='PRACTICE COMPLETE\n\nTarget role: '+$('role').value+'\nInterview type: '+$('type').value+'\nQuestions answered: '+done+'/'+questions.length+'\nTotal words spoken/typed: '+words+'\n\n'+lines;$('reportCard').classList.remove('hidden');$('reportCard').scrollIntoView({behavior:'smooth'});if(recognition)recognition.stop();};
+})();
+</script>
+</body>
+</html>
