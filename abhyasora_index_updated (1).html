@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABHYASORA — From Practice to Confidence</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c33;--panel2:#1b2744;--text:#f4f6ff;--muted:#aab5d1;--accent:#a78bfa;--accent2:#67e8f9;--line:#2d3a5d;--good:#86efac;--warn:#fcd34d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#202b52 0,#0b1020 48%);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:980px;margin:auto;padding:24px 16px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.brand{font-weight:900;letter-spacing:2px;font-size:25px}.tag{color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--accent2);font-size:12px}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.12;margin:10px 0}.sub{color:var(--muted);max-width:680px;margin-bottom:24px}
+.card{background:rgba(20,28,51,.94);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 12px 35px #0003}
+h2{font-size:19px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+label{display:block;font-size:13px;color:#dbe3ff;margin-bottom:6px}input,select,textarea{width:100%;background:#0d152b;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit}
+input[type=file]{padding:10px}textarea{min-height:115px;resize:vertical}
+button{border:0;border-radius:12px;padding:12px 17px;font-weight:750;cursor:pointer;background:linear-gradient(100deg,var(--accent),var(--accent2));color:#10152a}
+button.secondary{background:#263454;color:var(--text);border:1px solid #3a4b70}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.status{padding:11px 13px;border-radius:10px;background:#0d152b;color:var(--muted);font-size:13px;margin-top:12px}
+.status.good{color:var(--good)}.status.warn{color:var(--warn)}
+.hidden{display:none}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.chip{font-size:12px;color:var(--accent2);border:1px solid #36516c;padding:5px 9px;border-radius:999px}
+.question{padding:13px;background:#0d152b;border:1px solid var(--line);border-radius:12px;margin:9px 0}
+.report{white-space:pre-wrap;background:#0d152b;border-radius:12px;padding:14px;color:#dbe3ff}
+.scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}.score{background:#0d152b;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.score b{display:block;font-size:25px;color:var(--accent2)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div><div class="brand">ABHYASORA</div><div class="tag">FROM PRACTICE TO CONFIDENCE</div></div><div class="pill">RESUME-BASED MOCK INTERVIEW</div></div>
+  <h1>Prepare smarter.<br><span style="color:var(--accent2)">Speak with confidence.</span></h1>
+  <p class="sub">Upload your resume, choose your target role, and practise personalized interview questions with your AI interviewer.</p>
+  <section class="card">
+    <h2>01 · Upload your resume</h2>
+    <p class="muted">Choose a PDF resume. Its text is read in your browser and sent to the AI service only when you generate questions or request your report.</p>
+    <label for="resume">Resume PDF</label><input id="resume" type="file" accept="application/pdf,.pdf">
+    <div class="actions"><button id="readBtn">Read my resume</button><button class="secondary" id="clearBtn">Clear</button></div>
+    <div id="resumeStatus" class="status">No resume selected yet.</div>
+    <div id="resumeDetails" class="hidden">
+      <div class="chips" id="skills"></div>
+      <label for="resumeText" style="margin-top:15px">Extracted resume text (you can correct it)</label>
+      <textarea id="resumeText" placeholder="Your extracted resume text appears here..."></textarea>
+    </div>
+  </section>
+  <section class="card">
+    <h2>02 · Set up your interview</h2>
+    <div class="grid">
+      <div><label for="role">Target role</label><input id="role" value="Software Developer" placeholder="e.g. Software Developer"></div>
+      <div><label for="level">Experience level</label><select id="level"><option>Fresher</option><option>Intern</option><option>Experienced</option></select></div>
+      <div><label for="type">Interview type</label><select id="type"><option>Mixed interview</option><option>HR interview</option><option>Technical interview</option></select></div>
+      <div><label for="voice">Interviewer voice language</label><select id="voice"><option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select></div>
+    </div>
+    <div class="actions"><button id="generateBtn">Generate AI questions</button></div>
+    <div id="questionStatus" class="status">Upload a resume for personalized questions, or continue without one.</div>
+  </section>
+  <section class="card hidden" id="interviewCard">
+    <h2>03 · Your interview</h2>
+    <p class="muted">Listen to each question, then answer by speaking or typing in English.</p>
+    <div id="questionList"></div>
+    <div class="actions"><button class="secondary" id="speakBtn">🔊 Speak question</button><button class="secondary" id="micBtn">🎙 Start microphone</button><button class="secondary" id="stopBtn">Stop microphone</button><button id="nextBtn">Next question</button></div>
+    <div class="status" id="micStatus">Microphone is ready. Allow microphone permission when your browser asks.</div>
+    <label for="answer" style="margin-top:15px">Your answer</label><textarea id="answer" placeholder="Speak using the microphone or type your answer here..."></textarea>
+    <div class="actions"><button class="secondary" id="saveAnswerBtn">Save answer</button><button id="finishBtn">Finish interview & get AI report</button></div>
+  </section>
+  <section class="card hidden" id="reportCard">
+    <h2>04 · AI interview report</h2>
+    <div id="scoreGrid" class="scoregrid"></div>
+    <div class="report" id="report"></div>
+  </section>
+  <footer>ABHYASORA · Practise today. Perform with confidence tomorrow.</footer>
+</div>
+<script>
+(function(){
+ const API='https://abhyasora-1.onrender.com';
+ const $=id=>document.getElementById(id);
+ let questions=[],index=0,answers=[],recognition=null;
+ if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
+ const commonSkills=['python','java','javascript','html','css','c','c++','sql','react','node.js','machine learning','artificial intelligence','data structures','communication','leadership','problem solving','iot','web development','cloud','git'];
+ function setStatus(id,msg,cls=''){ $(id).textContent=msg; $(id).className='status '+cls; }
+ function findSkills(t){let low=t.toLowerCase();return commonSkills.filter(s=>low.includes(s));}
+ $('readBtn').onclick=async()=>{
+  const file=$('resume').files[0];if(!file){setStatus('resumeStatus','Please select a PDF resume first.','warn');return;}
+  if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){setStatus('resumeStatus','Please upload a PDF file.','warn');return;}
+  if(!window.pdfjsLib){setStatus('resumeStatus','PDF reader could not load. Check your internet connection.','warn');return;}
+  try{
+   setStatus('resumeStatus','Reading your PDF...');const data=await file.arrayBuffer();const pdf=await pdfjsLib.getDocument({data}).promise;let full='';
+   for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p);const content=await page.getTextContent();full+=content.items.map(x=>x.str).join(' ')+'\n';}
+   if(!full.trim())throw new Error('No selectable text found. This may be a scanned/image-only PDF.');
+   $('resumeText').value=full.trim();$('resumeDetails').classList.remove('hidden');
+   const skills=findSkills(full);$('skills').innerHTML=skills.length?skills.map(s=>'<span class="chip">'+s+'</span>').join(''):'<span class="chip">Review the extracted resume text</span>';
+   setStatus('resumeStatus','Resume read successfully · '+pdf.numPages+' page(s). Check the extracted text below.','good');
+   setStatus('questionStatus','Resume is ready. Generate your AI questions.');
+  }catch(e){setStatus('resumeStatus',e.message||'Could not read this PDF.','warn');}
+ };
+ $('clearBtn').onclick=()=>{$('resume').value='';$('resumeText').value='';$('resumeDetails').classList.add('hidden');setStatus('resumeStatus','No resume selected yet.');};
+ $('generateBtn').onclick=async()=>{
+  const role=$('role').value.trim()||'Software Developer';
+  $('generateBtn').disabled=true;setStatus('questionStatus','Connecting to Abhyasora AI... This may take up to a minute if the free server is waking up.');
+  try{
+   const response=await fetch(API+'/api/questions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({resumeText:$('resumeText').value.trim(),role,experience:$('level').value,interviewType:$('type').value})});
+   const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not generate questions.');
+   if(!Array.isArray(data.questions)||!data.questions.length)throw new Error('AI did not return questions. Please try again.');
+   questions=data.questions.slice(0,6);index=0;answers=Array(questions.length).fill('');
+   $('interviewCard').classList.remove('hidden');$('reportCard').classList.add('hidden');showQuestion();
+   setStatus('questionStatus','Your personalized AI questions are ready.','good');$('interviewCard').scrollIntoView({behavior:'smooth'});
+  }catch(e){setStatus('questionStatus','AI connection issue: '+e.message+'. Check the Render API key and try again.','warn');}
+  finally{$('generateBtn').disabled=false;}
+ };
+ function showQuestion(){
+  $('questionList').innerHTML=questions.map((q,i)=>'<div class="question" style="'+(i===index?'border-color:#a78bfa':'opacity:.7')+'"><b>Question '+(i+1)+'</b><br>'+q.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</div>').join('');
+  $('answer').value=answers[index]||'';$('nextBtn').textContent=index===questions.length-1?'Last question':'Next question';
+ }
+ $('speakBtn').onclick=()=>{if(!questions.length)return;if(!('speechSynthesis'in window)){setStatus('micStatus','Speech playback is not supported in this browser.','warn');return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(questions[index]);u.lang=$('voice').value;speechSynthesis.speak(u);};
+ function save(){answers[index]=$('answer').value.trim();}
+ $('saveAnswerBtn').onclick=()=>{save();setStatus('micStatus','Answer saved for question '+(index+1)+'.','good');};
+ $('nextBtn').onclick=()=>{save();if(index<questions.length-1){index++;showQuestion();}else setStatus('micStatus','You reached the last question. Finish to get your AI report.','warn');};
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(SR){recognition=new SR();recognition.lang='en-IN';recognition.continuous=true;recognition.interimResults=true;recognition.onresult=e=>{let final='';for(let i=e.resultIndex;i<e.results.length;i++)final+=e.results[i][0].transcript+' ';$('answer').value=(answers[index]?answers[index]+' ':'')+final;};recognition.onerror=e=>setStatus('micStatus','Microphone issue: '+e.error+'. Check browser permission.','warn');recognition.onend=()=>setStatus('micStatus','Microphone stopped. You can edit your answer.');}
+ $('micBtn').onclick=()=>{if(!recognition){setStatus('micStatus','Speech recognition is not supported here. Try Google Chrome.','warn');return;}recognition.lang=$('voice').value;try{recognition.start();setStatus('micStatus','Listening... Speak your answer in English.','good');}catch(e){setStatus('micStatus','Microphone is already active or unavailable.','warn');}};
+ $('stopBtn').onclick=()=>{if(recognition)recognition.stop();};
+ $('finishBtn').onclick=async()=>{
+  save();if(recognition)recognition.stop();
+  $('finishBtn').disabled=true;setStatus('micStatus','Preparing your AI evaluation...');
+  try{
+   const response=await fetch(API+'/api/evaluate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:$('role').value.trim(),resumeText:$('resumeText').value.trim(),answers:questions.map((q,i)=>({question:q,answer:answers[i]||''}))})});
+   const data=await response.json();if(!response.ok)throw new Error(data.error||'AI evaluation failed.');
+   const scores=[['Overall',data.overallScore],['Communication',data.communicationScore],['Technical',data.technicalScore]];
+   $('scoreGrid').innerHTML=scores.map(([name,value])=>'<div class="score"><b>'+((Number.isFinite(Number(value)))?value+'/100':'—')+'</b>'+name+'</div>').join('');
+   $('report').textContent='AI SUMMARY\n'+(data.summary||'')+'\n\nSTRENGTHS\n'+(Array.isArray(data.strengths)?data.strengths.map(x=>'• '+x).join('\n'):'Not provided')+'\n\nAREAS TO IMPROVE\n'+(Array.isArray(data.improvements)?data.improvements.map(x=>'• '+x).join('\n'):'Not provided')+'\n\nYOUR ANSWERS\n'+questions.map((q,i)=>(i+1)+'. '+q+'\nAnswer: '+(answers[i]||'Not answered')).join('\n\n');
+   $('reportCard').classList.remove('hidden');$('reportCard').scrollIntoView({behavior:'smooth'});setStatus('micStatus','AI evaluation completed.','good');
+  }catch(e){$('scoreGrid').innerHTML='';$('report').textContent='Could not get the AI evaluation: '+e.message+'\n\nYour answers are still on this page. Please try again.';$('reportCard').classList.remove('hidden');$('reportCard').scrollIntoView({behavior:'smooth'});setStatus('micStatus','AI evaluation failed. Please try again.','warn');}
+  finally{$('finishBtn').disabled=false;}
+ };
+})();
+</script>
+</body>
+</html>
